@@ -140,14 +140,6 @@ body {
   background-color: #05b72e;
 }
 
-#almost-correct-button {
-  background-color: #e0a800;
-}
-
-#almost-correct-button:hover {
-  background-color: #b78900;
-}
-
 #incorrect-button {
   background-color: #dc3545;
 }

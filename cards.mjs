@@ -55,7 +55,7 @@ function addMonths({ year, month, day }, months) {
   };
 }
 
-// How long a card at a given level must wait, after its last correct answer, before it is due again.
+// How long a card at a given level must wait, after it was last answered, before it is due again.
 const WAIT_BEFORE_DUE = {
   1: (date) => addDays(date, 1),
   2: (date) => addDays(date, 7),
@@ -81,14 +81,11 @@ export function isDue({ level, date }, today = todayString()) {
   return dueDate <= today;
 }
 
-// A correct answer moves the card up one level (capped at MAX_LEVEL) and records today's date;
-// an incorrect answer sends it back to level 0.
+// Either answer records today's date. A correct answer also moves the card up one level
+// (capped at MAX_LEVEL); an incorrect answer leaves the level unchanged.
 export function gradeCard({ level }, correct, today = todayString()) {
-  if (!correct) {
-    return { level: 0, date: "NA" };
-  }
-
-  return { level: Math.min(level + 1, MAX_LEVEL), date: today };
+  const newLevel = correct ? Math.min(level + 1, MAX_LEVEL) : level;
+  return { level: newLevel, date: today };
 }
 
 export function splitEntries(text) {

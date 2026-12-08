@@ -5,7 +5,7 @@ import { setupAudio, autoplayFirst, stopAudio } from './audio.js'
 const SERVER_URL = 'http://localhost:3000'
 const DECKS_URL = `${SERVER_URL}/decks/`
 
-const BUTTON_IDS = ['reveal-button', 'skip-button', 'correct-button', 'almost-correct-button', 'incorrect-button', 'restart-button']
+const BUTTON_IDS = ['reveal-button', 'skip-button', 'correct-button', 'incorrect-button', 'restart-button']
 
 const parseMarkdown = createMarkdownRenderer(DECKS_URL)
 
@@ -153,7 +153,7 @@ async function revealAnswer() {
     answerSection.hidden = false
     answerSection.scrollIntoView({ block: 'nearest' })
 
-    showButtons('correct-button', 'almost-correct-button', 'incorrect-button')
+    showButtons('correct-button', 'incorrect-button')
 }
 
 function finishedQuiz() {
@@ -202,7 +202,6 @@ function setup() {
     document.getElementById('reveal-button').addEventListener('click', revealAnswer)
     document.getElementById('skip-button').addEventListener('click', showNextCard)
     document.getElementById('correct-button').addEventListener('click', () => recordAnswer(true))
-    document.getElementById('almost-correct-button').addEventListener('click', showNextCard)
     document.getElementById('incorrect-button').addEventListener('click', () => recordAnswer(false))
     document.getElementById('restart-button').addEventListener('click', startQuiz)
     document.getElementById('load-deck-button').addEventListener('click', startQuiz)

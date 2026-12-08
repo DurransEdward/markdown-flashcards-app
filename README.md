@@ -31,23 +31,22 @@ This builds the app, starts the backend server (port 3000) and the front-end ser
 
 5. Click through the flash cards. Only cards that are due today are shown. Before revealing an answer you can click `Reveal Answer` or `Skip Card` (which leaves the card untouched). After revealing the answer, it appears below the question, and you can then mark how you did:
    - `Correct` moves the card up a level and records today's date.
-   - `Almost Correct` leaves the card's level and date unchanged (for small slips, like a typo).
-   - `Incorrect` sends the card back to level 0 with the date `NA`.
+   - `Incorrect` keeps the card at its current level and records today's date.
 
 ## Spaced Repetition
 
-Each card has a `**LEVEL**` (0 to 5) and a `**DATE**` (the day it was last answered correctly, as `YYYY-MM-DD`, or `NA`). A card is shown when enough time has passed since that date:
+Each card has a `**LEVEL**` (0 to 5) and a `**DATE**` (the day it was last answered, as `YYYY-MM-DD`, or `NA` if it never has been). A card is shown when enough time has passed since that date:
 
 | Level | Shown again when...                                    |
 | ----- | ------------------------------------------------------ |
-| 0     | Always (new cards, or cards answered incorrectly)      |
-| 1     | At least 1 day after the last correct answer           |
-| 2     | At least 1 week (7 days) after the last correct answer |
-| 3     | At least 1 month after the last correct answer         |
-| 4     | At least 1 year after the last correct answer          |
-| 5     | At least 1 year after the last correct answer          |
+| 0     | Always                                                 |
+| 1     | At least 1 day after it was last answered              |
+| 2     | At least 1 week (7 days) after it was last answered    |
+| 3     | At least 1 month after it was last answered            |
+| 4     | At least 1 year after it was last answered             |
+| 5     | At least 1 year after it was last answered             |
 
-Days are calendar days in your local time, so a card answered correctly yesterday evening is due today. A correct answer at level 5 keeps the card at level 5 and refreshes its date. The app updates `**LEVEL**` and `**DATE**` in your markdown file for you.
+Days are calendar days in your local time, so a level 1 card answered yesterday evening is due today. A correct answer at level 5 keeps the card at level 5 and refreshes its date. The app updates `**LEVEL**` and `**DATE**` in your markdown file for you.
 
 ## Make Your Own Deck of Flash Cards
 

@@ -59,10 +59,14 @@ test("a correct answer moves up a level and records today, capped at level 5", (
   });
 });
 
-test("an incorrect answer resets to level 0 with no date", () => {
+test("an incorrect answer keeps the level and records today's date", () => {
   assert.deepEqual(gradeCard({ level: 3 }, false, "2025-03-10"), {
+    level: 3,
+    date: "2025-03-10",
+  });
+  assert.deepEqual(gradeCard({ level: 0 }, false, "2025-03-10"), {
     level: 0,
-    date: "NA",
+    date: "2025-03-10",
   });
 });
 
